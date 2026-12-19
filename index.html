@@ -202,7 +202,7 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
 .rule .ho li span{color:#8b2842;font-weight:700}
 @media(max-width:600px){.rule{padding:18px 16px}.rule .rtw{margin-left:0}.rule .rt td{white-space:normal;word-break:keep-all}.rule .rt th,.rule .rt td{padding:6px 6px;font-size:13px}}
 .disc a{color:inherit;text-decoration:underline;text-underline-offset:2px}.disc{margin:18px 0 0;font-size:12.5px;color:#71717a;line-height:1.5;word-break:keep-all}
-</style>
+.rtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.rtabs button{font:inherit;font-size:13.5px;font-weight:600;color:#52525b;background:#fff;border:1px solid #e4e4e7;border-radius:999px;padding:7px 14px;cursor:pointer}.rtabs button:hover{border-color:#8b2842;color:#8b2842}.rtabs button.on{background:#8b2842;border-color:#8b2842;color:#fff}#tmp08 .rule{display:none}#tmp08 .rule.on{display:block}#tmp08 .rule+.rule{margin-top:0}</style>
 </head>
 <body class="framed"><div class="sheet">
 <div class="gB">
@@ -391,7 +391,8 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
 </section>
 <section class="pg" id="tmp08">
  <h2 class="sh2"><span>08</span>임시</h2>
- <div class="rule">
+ <div class="rtabs" role="tablist"><button type="button" role="tab" data-r="0" class="on" aria-selected="true">출석한계와 공결</button><button type="button" role="tab" data-r="1" aria-selected="false">성적평가 및 처리</button><button type="button" role="tab" data-r="2" aria-selected="false">재수강</button><button type="button" role="tab" data-r="3" aria-selected="false">제2전공</button></div>
+ <div class="rule on" data-r="0">
   <h3 class="rh">출석한계와 공결</h3>
   <div class="art"><b class="an">출석한계</b><p>교과목별 결석 허용 기준은 <strong class="em">실수업 기간의 1/5 이하</strong>로 한다.</p></div>
   <div class="art"><b class="an">공결</b>
@@ -400,7 +401,7 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
    <p>② 다만, 제3호는 전공주임의 사전 승인을, 제4호 내지 제5호는 전공주임 및 학생인재개발처장의 사전 승인을 받은 경우에 한하여 허용한다.</p>
   </div>
  </div>
- <div class="rule">
+ <div class="rule" data-r="1">
   <h3 class="rh">성적평가 및 처리</h3>
   <div class="art"><b class="an">기준</b>
    <p>① 성적평가는 전과목을 상대평가로 하며 성적배분율은 다음과 같이 한다.</p>
@@ -413,7 +414,7 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
    <p>⑤ 대학은 「재난 및 안전관리 기본법」 제3조제1호에 따른 재난이 발생하는 등 정상적인 수업진행이 어려운 경우 성적평가 기준을 달리 정할 수 있다.</p>
   </div>
  </div>
- <div class="rule">
+ <div class="rule" data-r="2">
   <h3 class="rh">재수강</h3>
   <div class="art"><b class="an">성적경신</b>
    <p>① 성적이 C+학점 이하인 교과목은 재수강할 수 있다.</p>
@@ -425,7 +426,7 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
    <p>② 한 과목에 대한 재수강 횟수는 1회에 한한다. 단, 필수과목은 예외로 한다.</p>
   </div>
  </div>
- <div class="rule">
+ <div class="rule" data-r="3">
   <h3 class="rh">제2전공</h3>
   <div class="art"><b class="an">이수 학과의 범위</b>
    <p>① 학생은 모든 전공에 대하여 복수전공, 연계전공, 융합전공, 자기설계융합전공, 부전공을 이수할 수 있다. 단, 약학과, 한국어문화전공, International College의 학부는 선택할 수 없다.</p>
@@ -510,5 +511,6 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
  document.getElementById('dn-body').innerHTML=days.map(([w,dt],di)=>`<tr><td class="dd"><b>${w}</b>${esc(dt)}</td><td><ul>${C.map((c,ci)=>`<li><span>${c}</span>${cell(M[ci*5+di])}</li>`).join('')}</ul></td><td class="emp">${cell(M[30+di])}</td></tr>`).join('');
 }
 </script>
+<script>document.querySelectorAll('.rtabs').forEach(function(t){var sec=t.parentNode;t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=b.dataset.r;t.querySelectorAll('button').forEach(function(x){var o=x.dataset.r===r;x.classList.toggle('on',o);x.setAttribute('aria-selected',o)});sec.querySelectorAll('.rule').forEach(function(x){x.classList.toggle('on',x.dataset.r===r)})})});</script>
 </body>
 </html>
