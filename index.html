@@ -222,6 +222,16 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
 #route .rtst small{display:block;font-size:12.5px;color:#8b2842;font-weight:600}#route .rtst li.end small{color:#71717a;font-weight:400}
 #route .go{display:inline-flex;align-items:center;gap:6px;min-height:42px;margin-top:14px;padding:0 20px;border-radius:999px;background:#8b2842;color:#fff;font-weight:700;font-size:14.5px;text-decoration:none}#route .go:hover{background:#6f1f34}
 @media (max-width:860px){#route .rtrow{grid-template-columns:1fr}}
+#route .rtimg{position:relative}
+#route .rtpin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #8b2842;background:rgba(139,40,66,.18);pointer-events:none;opacity:0}
+#route .rtpin.on{animation:rtp 1.6s ease-out 1 forwards}
+@keyframes rtp{0%{transform:scale(.4);opacity:0}15%{transform:scale(1.15);opacity:1}30%{transform:scale(1)}45%{transform:scale(1.25)}60%,100%{transform:scale(1);opacity:1}}
+#route .rtst li[data-x]{cursor:pointer;border-radius:10px;margin:0 -8px;padding:4px 8px 14px;transition:background .15s}
+#route .rtst li[data-x]:hover{background:#f7f1f3}
+#route .rtst li[data-x]:focus-visible{outline:2px solid #8b2842;outline-offset:-2px}
+#route .rtst li.cur{background:#f7f1f3}
+#route .rtst li.cur>span{background:#8b2842;color:#fff}
+#route .rtst li:not(:last-child)::after{left:20.5px;top:30px}
 </style>
 </head>
 <body class="framed"><div class="sheet">
@@ -620,12 +630,12 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
 
 <section class="pg" id="route">
  <h2 class="sh2"><span>09</span>학교 오는 길</h2>
- <p class="gdesc">지하철 6호선 월곡역(동덕여대) 3번 출구에서 학교까지 걸어오는 길이에요.</p>
+ <p class="gdesc">지하철 6호선 월곡역(동덕여대) 3번 출구에서 학교 정문까지 걸어오는 길이에요.<br>오른쪽 안내의 단계를 누르면 지도에 그 위치가 표시돼요.</p>
  <div class="rtrow">
-  <figure class="rtmap"><img src="map_route.jpg" alt="월곡역 3번 출구에서 동덕여자대학교까지 걷는 길을 파란 선으로 표시한 지도" width="1240" height="1200" loading="lazy"><figcaption>지도: 네이버 지도</figcaption></figure>
+  <figure class="rtmap"><div class="rtimg"><img src="map_route.jpg" alt="월곡역 3번 출구에서 동덕여자대학교 정문까지 걷는 길을 파란 선으로 표시한 지도" width="1240" height="1200" loading="lazy"><span class="rtpin" aria-hidden="true"></span></div><figcaption>지도: 네이버 지도</figcaption></figure>
   <div class="rtside">
-   <div class="rtsum"><div class="ft"><b>월곡역 3번 출구</b><i>→</i><b>동덕여자대학교</b></div><div class="mt"><span><em>8분</em>도보</span><span><em>474m</em>거리</span></div></div>
-   <ol class="rtst"><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5"/><path d="m6 11 6-6 6 6"/></svg></span><div><b>월곡역 3번 출구</b>로 나와 직진<small>132m 이동</small></div></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 6 6v5"/></svg></span><div><b>귀금속백화점</b>에서 왼쪽 방향<small>66m 이동</small></div></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5"/><path d="m6 11 6-6 6 6"/></svg></span><div><b>횡단보도</b>를 건너 월곡꿈그림도서관 쪽으로 직진<small>약 35m 이동</small></div></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a6 6 0 0 0-6 6v5"/></svg></span><div><b>월곡꿈그림도서관</b>에서 오른쪽 방향<small>20m 이동</small></div></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 6 6v5"/></svg></span><div>왼쪽 방향으로 학교까지 직진<small>약 221m 이동</small></div></li><li class="end"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg></span><div><b>동덕여자대학교</b> 도착<small>서울 성북구 화랑로13길 60</small></div></li></ol>
+   <div class="rtsum"><div class="ft"><b>월곡역 3번 출구</b><i>→</i><b>동덕여자대학교 정문</b></div><div class="mt"><span><em>8분</em>도보</span><span><em>474m</em>거리</span></div></div>
+   <ol class="rtst"><li  data-x="43.31" data-y="89.50" tabindex="0" role="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5"/><path d="m6 11 6-6 6 6"/></svg></span><div><b>월곡역 3번 출구</b>로 나와 직진<small>132m 이동</small></div></li><li  data-x="63.55" data-y="67.67" tabindex="0" role="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 6 6v5"/></svg></span><div><b>귀금속백화점</b>에서 왼쪽 방향<small>66m 이동</small></div></li><li  data-x="56.05" data-y="54.83" tabindex="0" role="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5"/><path d="m6 11 6-6 6 6"/></svg></span><div><b>횡단보도</b>를 건너 월곡꿈그림도서관 쪽으로 직진<small>약 35m 이동</small></div></li><li  data-x="50.08" data-y="52.17" tabindex="0" role="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a6 6 0 0 0-6 6v5"/></svg></span><div><b>월곡꿈그림도서관</b>에서 오른쪽 방향<small>20m 이동</small></div></li><li  data-x="53.79" data-y="49.58" tabindex="0" role="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 6 6v5"/></svg></span><div>왼쪽 방향으로 학교까지 직진<small>약 221m 이동</small></div></li><li class="end" data-x="34.68" data-y="5.00" tabindex="0" role="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg></span><div><b>동덕여자대학교 정문</b> 도착<small>서울 성북구 화랑로13길 60</small></div></li></ol>
    <a class="go" href="https://naver.me/5suqECRA" target="_blank" rel="noopener">네이버 지도에서 길찾기 ↗</a>
   </div>
  </div>
@@ -690,5 +700,8 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
 </script>
 <script>document.querySelectorAll('.rtabs').forEach(function(t){var sec=t.parentNode;t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=b.dataset.r;t.querySelectorAll('button').forEach(function(x){var o=x.dataset.r===r;x.classList.toggle('on',o);x.setAttribute('aria-selected',o)});sec.querySelectorAll('.rule').forEach(function(x){x.classList.toggle('on',x.dataset.r===r)})})});</script>
 <script>(function(){var d=JSON.parse(document.getElementById('yt-data').textContent||'{}');function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function put(id,v){var g=document.getElementById(id);if(!g||!v)return;g.innerHTML=v.map(function(x){var t=esc(x.t);return '<figure><div class="fr"><iframe src="https://www.youtube.com/embed/'+x.id+'?rel=0" title="'+t+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><span class="tt" title="'+t+'">'+t+'</span><small>'+x.d.replace(/-/g,'.')+'</small></figcaption></figure>'}).join('')}put('ytg',d.v);var g=document.getElementById('ytbig');if(g){var f=document.createElement('figure');f.className='big';f.innerHTML='<div class="fr"><iframe src="https://www.youtube.com/embed/q1Lx81gLVbs?rel=0" title="동덕여자대학교 2026년 홍보영상 가을편" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><span class="tt">동덕여자대학교 2026년 홍보영상 \'가을\'편</span></figcaption>';g.appendChild(f)}put('yts',d.s)})();</script>
+<script>(function(){var f=document.querySelector('#route .rtmap'),p=f&&f.querySelector('.rtpin');if(!p)return;var L=document.querySelectorAll('#route .rtst li[data-x]');
+function go(li){L.forEach(function(x){x.classList.toggle('cur',x===li)});p.style.left=li.dataset.x+'%';p.style.top=li.dataset.y+'%';p.classList.remove('on');void p.offsetWidth;p.classList.add('on');var r=f.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)f.scrollIntoView({behavior:'smooth',block:'center'})}
+L.forEach(function(li){li.addEventListener('click',function(){go(li)});li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(li)}})})})();</script>
 </body>
 </html>
