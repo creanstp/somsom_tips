@@ -874,7 +874,7 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
  const clean=t=>(t==null?'':String(t)).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const C=['간편식','천원의아침','덮밥까스코너','돈까스코너','라면코너'];
  const days=[['월',I.mon],['화',I.tues],['수',I.wedn],['목',I.thur],['금',I.fri]];
- document.getElementById('dn-range').textContent=I.startdate+' ~ '+I.enddate;
+ {const y0=+String(I.startdate).slice(0,4),m0=+String(I.startdate).slice(5,7);const fy=d=>{const m=+String(d).slice(0,2);return (m<m0?y0+1:y0)+'.'+d};document.getElementById('dn-range').textContent=(I.mon&&I.fri)?fy(I.mon)+' ~ '+fy(I.fri):I.startdate+' ~ '+I.enddate;}
  const cell=t=>{const l=clean(t).filter(x=>x!=='-');return l.length?`<span class="mn">${l.map(esc).join('<br>')}</span>`:'<span class="mn no">-</span>'};
  document.getElementById('dn-body').innerHTML=days.map(([w,dt],di)=>`<tr><td class="dd"><b>${w}</b>${esc(dt)}</td><td><ul>${C.map((c,ci)=>`<li><span>${c}</span>${cell(M[ci*5+di])}</li>`).join('')}</ul></td><td class="emp">${cell(M[30+di])}</td></tr>`).join('');
 }
