@@ -884,11 +884,6 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
  <div class="cdb"><p>2026년 11월 국내 여러 대학을 노린 연쇄 해킹과 개인정보 유출 사태에 대비한 <b>선제적 보안 조치</b>예요.</p><p>당시 해커들의 주요 침투 경로가 외부 인터넷망에서의 직접 접근이었기 때문에, 학교는 <b>11월 21일부터 학교 밖에서 포털로 바로 접속하는 것을 긴급 차단</b>했어요.</p><p>그 뒤 학교 밖에서도 재학생이 안전하게 포털을 쓸 수 있도록, <b>ID/PW와 OTP 2차 인증</b>을 거쳐 교내망으로 접속하는 VPN 시스템을 도입했어요.</p></div>
 </dialog>
 <script>{const d=document.getElementById('vpndlg');document.querySelectorAll('.vpnw').forEach(b=>b.addEventListener('click',()=>d.showModal()));d.querySelector('.cdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});}</script>
-<dialog id="welcomedlg" class="cdlg" aria-labelledby="welcomedlg-t">
- <div class="cdh"><h3 id="welcomedlg-t">환영해요!</h3><button type="button" class="cdx" aria-label="닫기">×</button></div>
- <div class="cdb"><p>알아두면 좋은 솜솜생활 꿀팁에 오신 것을 환영해요.</p></div>
-</dialog>
-<script>{const d=document.getElementById('welcomedlg');d.querySelector('.cdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});window.addEventListener('load',()=>{try{d.showModal()}catch(e){}});}</script>
 <dialog id="cdlg" class="cdlg" aria-labelledby="cdlg-t">
  <div class="cdh"><p class="cdm" id="cdlg-m"></p><h3 id="cdlg-t"></h3><button type="button" class="cdx" aria-label="닫기">×</button></div>
  <div class="cdb" id="cdlg-b"></div>
