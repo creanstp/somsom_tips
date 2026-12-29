@@ -245,6 +245,7 @@ html{background:#8b2842}body.framed{background:#8b2842;padding:clamp(6px,1vw,12p
 #office365 .ostop button{display:inline-flex;align-items:center;gap:6px}#office365 .osi{width:15px;height:15px;fill:currentColor;flex:none}
 .tabs .tin{row-gap:10px;padding-top:6px;padding-bottom:4px}.tabs a{min-height:30px}
 #wifi .wfl{list-style:none;margin:6px 0 0;padding:0}#wifi .wfs{margin:0 0 26px}#wifi .wft{margin:0 0 8px;font-size:16px;font-weight:700;color:#18181b;display:flex;align-items:center;gap:10px}#wifi .wft b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#8B2842;color:#fff;font-size:13px}#wifi .wfu{margin:0 0 0 36px;padding:0;list-style:none}#wifi .wfu li{font-size:14px;line-height:1.9;color:#3f3f46}#wifi .wfu li::before{content:"· ";color:#8B2842;font-weight:700}#wifi strong{color:#8B2842}#wifi .wfn{margin:8px 0 0;font-size:14px;color:#3f3f46;border:1px solid #e4e4e7;border-left:3px solid #8B2842;border-radius:8px;padding:12px 16px}
+#hres .hsec{margin:0 0 28px}#hres .hst{font-size:15px;font-weight:800;color:#18181b;margin:0 0 12px;padding:0 0 8px;border-bottom:2px solid #8B2842}#hres .hst span{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:#fff;background:#8B2842;border-radius:999px;padding:1px 8px;vertical-align:2px}#hres .hno.s{text-align:left;padding:4px 10px;font-size:13px}
 </style>
 </head>
 <body class="framed"><div class="sheet">
@@ -1003,7 +1004,7 @@ function txt(e){if(e.tagName==='TR')return [].map.call(e.children,function(c){re
 function panels(el,sec){var out=[];for(var a=el.parentElement;a&&a!==sec;a=a.parentElement){var ks=Object.keys(a.dataset||{});for(var i=0;i<ks.length;i++){var k=ks[i],v=a.dataset[k];var bs=sec.querySelectorAll('button');for(var j=0;j<bs.length;j++){var b=bs[j];if(b.dataset[k]===v&&!a.contains(b)&&!b.hasAttribute('data-x')){out.unshift(b);i=ks.length;break}}}}return out}
 var IX=[];
 secs.forEach(function(sec){var t=T[sec.id];if(!t)return;
- IX.push({sec:sec,el:sec.querySelector('h2'),t:t.t,ctx:'',top:1});
+ IX.push({sec:sec,el:sec.querySelector('h2'),t:t.t,ctx:'',top:1,ti:1});
  sec.querySelectorAll('tbody tr,li,p,h3,button,.an').forEach(function(el){
   if(el.closest('.pn'))return;
   if(el.tagName==='P'&&el.closest('li,td'))return;
@@ -1013,7 +1014,8 @@ secs.forEach(function(sec){var t=T[sec.id];if(!t)return;
   var tx=txt(el);if(tx.length<2)return;
   var pb=panels(el,sec);var ctx=pb.map(function(b){return txt(b)}).filter(function(c){return c!==tx}).join(' › ');
   if(el.tagName==='TR'){var f=el.querySelector('td.f, td:first-child');if(f&&!el.querySelector('td.f')){for(var r=el.previousElementSibling;r;r=r.previousElementSibling){var ff=r.querySelector('td.f');if(ff){ctx=(ctx?ctx+' › ':'')+txt(ff);break}}}}
-  IX.push({sec:sec,el:el,t:tx,ctx:ctx,pb:pb});
+  var ti=/^H[1-6]$/.test(el.tagName)||el.matches('.an')||(el.tagName==='BUTTON'&&!!el.closest('.rtabs,[role=tablist]')&&!el.hasAttribute('data-x'));
+  IX.push({sec:sec,el:el,t:tx,ctx:ctx,pb:pb,ti:ti});
  })});
 IX.forEach(function(it){it.n=norm(it.t);it.cn=norm(it.ctx)});
 function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -1026,12 +1028,14 @@ function run(){var v=q.value.trim();x.hidden=!v;var qq=norm(v);
  ALL.hidden=true;
  var hits=IX.filter(function(it){return it.n.indexOf(qq)>=0||(it.top&&it.cn.indexOf(qq)>=0)});
  var seen={};hits=hits.filter(function(it){var k=it.sec.id+'|'+it.n;if(seen[k])return false;seen[k]=1;return true});
- cur=hits;
- if(!hits.length){R.innerHTML='<p class="hno">‘'+esc(v)+'’에 대한 내용을 찾지 못했어요. 다른 말로 검색해 보세요.</p>';return}
- var h='<p class="hcnt">'+hits.length+'개 찾았어요</p>',last=null,n=0;
- hits.forEach(function(it,i){if(it.sec!==last){if(last)h+='</div>';var t=T[it.sec.id];h+='<div class="hg"><p class="hgt"><b>'+t.n+'</b>'+esc(t.t)+'</p>';last=it.sec}
-  h+='<a class="hr" href="#'+it.sec.id+'" data-i="'+i+'">'+(it.ctx?'<small>'+esc(it.ctx)+'</small>':'')+snip(it.t,qq)+'</a>'});
- R.innerHTML=h+'</div>'}
+ var T1=hits.filter(function(x){return x.ti}),T2=hits.filter(function(x){return !x.ti});cur=T1.concat(T2);
+ if(!cur.length){R.innerHTML='<p class="hno">‘'+esc(v)+'’에 대한 내용을 찾지 못했어요. 다른 말로 검색해 보세요.</p>';return}
+ function rend(list,off){var h='',last=null;list.forEach(function(it,k){if(it.sec!==last){if(last)h+='</div>';var t=T[it.sec.id];h+='<div class="hg"><p class="hgt"><b>'+t.n+'</b>'+esc(t.t)+'</p>';last=it.sec}
+  h+='<a class="hr" href="#'+it.sec.id+'" data-i="'+(off+k)+'">'+(it.ctx?'<small>'+esc(it.ctx)+'</small>':'')+snip(it.t,qq)+'</a>'});return h+(last?'</div>':'')}
+ var h='';
+ h+='<div class="hsec"><p class="hst">제목·소제목에서 찾음 <span>'+T1.length+'</span></p>'+(T1.length?rend(T1,0):'<p class="hno s">제목·소제목에는 없어요.</p>')+'</div>';
+ h+='<div class="hsec"><p class="hst">본문에서 찾음 <span>'+T2.length+'</span></p>'+(T2.length?rend(T2,T1.length):'<p class="hno s">본문에는 없어요.</p>')+'</div>';
+ R.innerHTML=h}
 q.addEventListener('input',run);
 x.addEventListener('click',function(){q.value='';run();q.focus()});
 home.querySelectorAll('.hex button').forEach(function(b){b.addEventListener('click',function(){q.value=b.textContent;run()})});
